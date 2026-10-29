@@ -66,6 +66,10 @@ class Snake(GameObject):
         self.next_direction = None
         self.last = None
 
+    def get_head_position(self):
+        """Возвращает позицию головы змейки."""
+        return self.positions[0]
+
     def draw(self):
         """Отрисовывает змейку на игровом поле."""
         if self.last:
@@ -77,7 +81,7 @@ class Snake(GameObject):
             pygame.draw.rect(screen, self.body_color, rect)
             pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
 
-        head_rect = pygame.Rect(self.positions[0], (GRID_SIZE, GRID_SIZE))
+        head_rect = pygame.Rect(self.get_head_position(), (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, self.body_color, head_rect)
         pygame.draw.rect(screen, BORDER_COLOR, head_rect, 1)
 
@@ -89,7 +93,7 @@ class Snake(GameObject):
 
     def move(self):
         """Перемещает змейку на один шаг в текущем направлении."""
-        cur_x, cur_y = self.positions[0]
+        cur_x, cur_y = self.get_head_position()
         dir_x, dir_y = self.direction
 
         new_x = (cur_x + dir_x * GRID_SIZE) % SCREEN_WIDTH
@@ -178,7 +182,7 @@ def main():
         snake.update_direction()
         snake.move()
 
-        if snake.positions[0] == apple.position:
+        if snake.get_head_position() == apple.position:
             snake.length += 1
             apple.randomize_position(snake.positions)
 
